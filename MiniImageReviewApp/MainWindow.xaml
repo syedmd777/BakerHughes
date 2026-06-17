@@ -1,0 +1,58 @@
+﻿<Window x:Class="MiniImageReviewApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MiniImageReviewApp"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+            <Button Content="Open" Click="OpenButton_Click" Margin="5"/>
+            <Button Content="Reset" Click="ResetButton_Click" Margin="5"/>
+            <Button Content="Gaussian Blur" Click="GaussianButton_Click" Margin="5"/>
+            <Button Content="Threshold" Click="ThresholdButton_Click" Margin="5"/>
+            <Button Content="Save" Click="SaveButton_Click" Margin="5"/>
+        </StackPanel>
+
+        <!-- Images -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="220"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Name="OriginalImage" Grid.Column="0" Margin="5"/>
+            <Image Name="ProcessedImage" Grid.Column="1" Margin="5"/>
+
+            <Border Grid.Column="2" BorderThickness="1" Padding="10" Margin="5">
+                <TextBlock Name="MetadataText"
+                   Text="Metadata will appear here"
+                   TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+
+        <!-- Sliders -->
+        <StackPanel Grid.Row="2" Margin="5">
+            <TextBlock Text="Brightness"/>
+            <Slider Name="BrightnessSlider"
+                Minimum="-5000"
+                Maximum="5000"
+                ValueChanged="BrightnessSlider_ValueChanged"/>
+
+            <TextBlock Text="Gamma"/>
+            <Slider Name="GammaSlider"
+                Minimum="1"
+                Maximum="300"
+                ValueChanged="GammaSlider_ValueChanged"/>
+        </StackPanel>   
+    </Grid>
+</Window>

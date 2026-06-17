@@ -1,0 +1,21 @@
+## Improvements with 1–2 Additional Days
+
+Given more time, I would improve the application in the following ways:
+
+1. Implement MVVM architecture for better separation of concerns and easier testing.
+
+2. Add more advanced image-processing operations such as CLAHE, sharpening, and bad pixel suppression.
+
+3. Improve performance for large images using:
+
+* Parallel processing
+* GPU acceleration
+* Optimized memory reuse
+
+4. Improve UX with:
+
+* Progress bars
+* Cancelable long-running operations
+* Drag-and-drop image loading
+
+5. Expand unit test coverage for all image-processing operations and edge cases.
